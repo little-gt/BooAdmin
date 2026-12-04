@@ -6,7 +6,7 @@
 
 TailwindCSS を用いて再構築された、Typecho 向けのモダンな管理テーマです。Typecho 1.3.0 に完全対応しており、GARFIELDTOM'S NEST CDN によるリソース配信で、安定した高效な読み込み体験を提供します。
 
-![BooAdmin](https://img.shields.io/badge/BooAdmin-v1.3.8--PRE1-blue?style=for-the-badge)
+![BooAdmin](https://img.shields.io/badge/BooAdmin-v1.3.8-blue?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge)
 ![LTS](https://img.shields.io/badge/Status-Stable-blue?style=for-the-badge)
 
@@ -171,7 +171,7 @@ Tencent Cloud パイオニアメンバー 時宇（https://cnb.cool/u/coolerxde�
 | チャートライブラリ | ECharts.js | 5.5.0 | ダッシュボードのチャートに使用 |
 | プログレスバー | NProgress | 0.2.0 | テーマ内のプログレスバーに使用 |
 | 数式描画 | KaTeX | 0.16.38 | 投稿プレビュー機能の数式レンダリングに使用 |
-| CSS フレームワーク | TailwindCSS | 4.4.3（3.4.17 互換）| テーマのスタイルシステムの構築に使用。ビルド設定は [config/README.md](config/README.md) 参照 |
+| CSS フレームワーク | TailwindCSS | 3.4.19（v4 は互換用途のみ）| テーマのスタイルシステムの構築に使用。ビルド設定は [resources/README.md](resources/README.md) 参照 |
 
 ### リソース配信
 

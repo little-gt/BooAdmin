@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "_comment": "BooAdmin 资源构建清单。所有路径相对于本文件所在目录（resources/）；产物只允许写入 root/admin/。由 tester.py 读取，勿手工修改 admin/ 下的产物。",
+  "root": "..",
+  "tools": {
+    "node": "node",
+    "npm": "npm",
+    "terser": "terser",
+    "cssmin": "cleancss",
+    "tailwind": "tailwindcss"
+  },
+  "tasks": [
+    { "group": "css", "kind": "minify-css", "src": "css/dark.css", "dest": "../admin/css/dark.css" },
+    { "group": "css", "kind": "minify-css", "src": "css/grid.css", "dest": "../admin/css/grid.css" },
+    { "group": "css", "kind": "minify-css", "src": "css/light.css", "dest": "../admin/css/light.css" },
+    { "group": "css", "kind": "minify-css", "src": "css/neo.css", "dest": "../admin/css/neo.css" },
+    { "group": "css", "kind": "minify-css", "src": "css/normalize.css", "dest": "../admin/css/normalize.css" },
+    { "group": "css", "kind": "minify-css", "src": "css/nprogress.css", "dest": "../admin/css/nprogress.css" },
+    { "group": "css", "kind": "minify-css", "src": "css/style.css", "dest": "../admin/css/style.css" },
+
+    { "group": "js", "kind": "minify-js", "src": "js/booadmin.js", "dest": "../admin/js/booadmin.js" },
+    { "group": "js", "kind": "minify-js", "src": "js/neo-theme.js", "dest": "../admin/js/neo-theme.js" },
+    { "group": "js", "kind": "minify-js", "src": "js/nprogress.js", "dest": "../admin/js/nprogress.js" },
+    { "group": "js", "kind": "minify-js", "src": "js/hyperdown.js", "dest": "../admin/js/hyperdown.js" },
+    { "group": "js", "kind": "minify-js", "src": "js/jquery-ui.js", "dest": "../admin/js/jquery-ui.js", "license": true },
+    { "group": "js", "kind": "minify-js", "src": "js/jquery.js", "dest": "../admin/js/jquery.js", "license": true },
+    { "group": "js", "kind": "minify-js", "src": "js/pagedown.js", "dest": "../admin/js/pagedown.js" },
+    { "group": "js", "kind": "minify-js", "src": "js/purify.js", "dest": "../admin/js/purify.js", "license": true },
+    { "group": "js", "kind": "minify-js", "src": "js/timepicker.js", "dest": "../admin/js/timepicker.js", "license": true },
+    { "group": "js", "kind": "minify-js", "src": "js/tokeninput.js", "dest": "../admin/js/tokeninput.js" },
+    { "group": "js", "kind": "minify-js", "src": "js/typecho.js", "dest": "../admin/js/typecho.js", "license": true },
+
+    { "group": "tailwind", "kind": "tailwind", "input": "v3/input-base.css", "config": "v3/tailwind.config.js", "dest": "../admin/css/tailwind-base.css", "expect": "base" },
+    { "group": "tailwind", "kind": "tailwind", "input": "v3/input.css", "config": "v3/tailwind.config.js", "dest": "../admin/css/tailwind.css", "expect": "utilities" }
+  ]
+}
