@@ -20,7 +20,7 @@ if ($booadminCompatNeo) {
     /**
      * 依赖契约自检
      *
-     * admin/js/typecho.js 是 Typecho 核心脚本副本（源见 config/js/typecho.js）；
+     * admin/js/typecho.js 是 Typecho 核心脚本副本（源见 resources/js/typecho.js）；
      * admin/js/booadmin.js 是主题内核。任一错配都会让页面以「按钮无反应」
      * 这类难以定位的方式失效，这里把错配变成一条明确的控制台诊断。
      * 自检只报告，不抛错、不阻断后续脚本。
@@ -53,7 +53,7 @@ if ($booadminCompatNeo) {
         if (missing.length && window.console && typeof console.error === 'function') {
             console.error(
                 '[BooAdmin] 脚本依赖契约不满足，缺失 API: ' + missing.join(', ') +
-                '。请确认 admin/js/booadmin.js 已加载，或用 config/js/ 源文件重新生成 admin/js/ 产物，详见 config/js/README.md。'
+                '。请确认 admin/js/booadmin.js 已加载，或用 resources/js/ 源文件重新生成 admin/js/ 产物，详见 resources/README.md。'
             );
         }
     })();

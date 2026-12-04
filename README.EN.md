@@ -6,7 +6,7 @@
 
 A modernized Typecho admin theme rebuilt with TailwindCSS. Fully compatible with Typecho 1.3.0, and accelerated via GARFIELDTOM'S NEST CDN for stable and efficient resource delivery.
 
-![BooAdmin](https://img.shields.io/badge/BooAdmin-v1.3.7-blue?style=for-the-badge)
+![BooAdmin](https://img.shields.io/badge/BooAdmin-v1.3.8-blue?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge)
 ![LTS](https://img.shields.io/badge/Status-Stable-blue?style=for-the-badge)
 
@@ -172,7 +172,7 @@ A series of open-source projects by Tencent Cloud Pioneer member Shiyu (https://
 | Chart Library | ECharts.js | 5.5.0 | Used for the dashboard charts |
 | Progress Bar | NProgress | 0.2.0 | Used for the progress bar within the theme |
 | Formula Rendering | KaTeX | 0.16.38 | Used for formula rendering in the post preview feature |
-| CSS Framework | TailwindCSS | 4.4.3 (compatible with 3.4.17) | Used to build the theme's style system; see [config/README.md](config/README.md) for build config |
+| CSS Framework | TailwindCSS | 3.4.19 (v4 kept for compatibility only) | Used to build the theme's style system; see [resources/README.md](resources/README.md) for build config |
 
 ### Resource Acceleration
 

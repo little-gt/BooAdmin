@@ -1,0 +1,19 @@
+{
+  "name": "booadmin-assets",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BooAdmin 前端资源构建：源文件在 resources/，产物在 admin/",
+  "scripts": {
+    "check": "python resources/tester.py check",
+    "build": "python resources/tester.py build",
+    "all": "python resources/tester.py"
+  },
+  "devDependencies": {
+    "clean-css-cli": "^5.6.3",
+    "tailwindcss": "3.4.19",
+    "terser": "^5.51.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

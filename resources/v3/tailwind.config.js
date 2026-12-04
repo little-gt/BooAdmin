@@ -140,7 +140,8 @@ const borderColor = Object.assign(
 module.exports = {
     content: [
         './admin/**/*.php',
-        './admin/**/*.js',
+        // 扫描源文件而非压缩产物，避免注释被 terser 删除后工具类随之消失。
+        './resources/js/*.js',
     ],
     theme: {
         // 不覆盖 theme.colors：保留 Tailwind 原始色板供未列出的工具类回退。

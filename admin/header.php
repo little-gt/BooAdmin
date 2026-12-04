@@ -8,10 +8,9 @@ if (!defined('__TYPECHO_ADMIN__')) {
  *   reset(preflight) → 组件层(style/light/dark) → utilities(tailwind.css)
  * preflight 必须在组件层之前，否则会覆盖 body/a/h1-h6 等基础规则；
  * utilities 必须最后，以保证工具类稳定覆盖组件类。
- * 两个 Tailwind 产物由 config/v3/input-base.css 与 input.css 分别构建。
+ * 两个 Tailwind 产物由 resources/v3/input-base.css 与 input.css 分别构建。
  */
 $assetVersion = '?v=' . BOOADMIN_VERSION;
-$cdn = 'https://cdn.garfieldtom.cool/resource/libs';
 
 $header = '
 <!-- Web Fonts: preconnect + 非阻塞加载，失败时自动回退到系统字体栈 -->
@@ -44,9 +43,9 @@ if ($booadminCompatNeo) {
 $header .= '
 <link rel="stylesheet" href="' . $options->adminUrl('css/nprogress.css' . $assetVersion, true) . '">
 <!-- Font Awesome -->
-<link href="' . $cdn . '/fontawesome/7.2.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.garfieldtom.cool/resource/libs/fontawesome/7.2.0/css/all.min.css" rel="stylesheet">
 <!-- ECharts -->
-<script defer src="' . $cdn . '/echarts/5.5.0/echarts.min.js"></script>
+<script defer src="https://cdn.garfieldtom.cool/resource/libs/echarts/5.5.0/echarts.min.js"></script>
 ';
 
 /** 注册一个初始化插件 */

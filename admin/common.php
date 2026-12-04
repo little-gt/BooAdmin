@@ -4,7 +4,7 @@ if (!defined('__DIR__')) {
 }
 
 define('__TYPECHO_ADMIN__', true);
-define('BOOADMIN_VERSION', '1.3.7');
+define('BOOADMIN_VERSION', '1.3.8');
 
 /** 载入配置文件 */
 if (!defined('__TYPECHO_ROOT_DIR__') && !@include_once __DIR__ . '/../config.inc.php') {
@@ -83,15 +83,11 @@ function booadminScriptOnce($file, $defer = false) {
     $loaded[$file] = true;
 
     /**
-     * adminStaticUrl() 在不同 Typecho 版本里可能是 echo 或 return，
-     * 这里同时捕获输出与返回值，两种行为都能正确取得 URL。
+     * adminStaticUrl() 自带 Typecho 核心版本号，再拼主题版本会产生
+     * jquery.js?v=1.3.1?v=1.3.8.2 这样的双重查询串。
+     * 这里直接取后台地址拼 js/ 目录，只加 BooAdmin 版本号。
      */
-    ob_start();
-    $returned = \Widget\Options::alloc()->adminStaticUrl('js', $file);
-    $emitted = ob_get_clean();
-
-    $src = (is_string($returned) && $returned !== '') ? $returned : $emitted;
-    $src = trim($src);
+    $src = \Widget\Options::alloc()->adminUrl('js/' . $file, true);
 
     echo '<script' . ($defer ? ' defer' : '') . ' src="' .
         htmlspecialchars($src, ENT_QUOTES, 'UTF-8') .
