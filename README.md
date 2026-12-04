@@ -42,6 +42,7 @@
 
 ### 撰写文章
 <img src="https://cnb.cool/little-gt/BooAdmin/-/git/raw/main/screenshot/screenshot2_1.png" alt="撰写文章页面" style="width: 100%; border-radius: 8px;">
+
 <img src="https://cnb.cool/little-gt/BooAdmin/-/git/raw/main/screenshot/screenshot2_2.png" alt="撰写文章页面" style="width: 100%; border-radius: 8px;">
 
 ### 管理文章

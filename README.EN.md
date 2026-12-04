@@ -42,6 +42,7 @@ A series of open-source projects by Tencent Cloud Pioneer member Shiyu (https://
 
 ### Write Post
 <img src="https://cnb.cool/little-gt/BooAdmin/-/git/raw/main/screenshot/screenshot2_1.png" alt="Write Post page" style="width: 100%; border-radius: 8px;">
+
 <img src="https://cnb.cool/little-gt/BooAdmin/-/git/raw/main/screenshot/screenshot2_2.png" alt="Write Post page" style="width: 100%; border-radius: 8px;">
 
 ### Manage Posts

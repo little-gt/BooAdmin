@@ -42,6 +42,7 @@ Tencent Cloud パイオニアメンバー 時宇（https://cnb.cool/u/coolerxde�
 
 ### 投稿作成
 <img src="https://cnb.cool/little-gt/BooAdmin/-/git/raw/main/screenshot/screenshot2_1.png" alt="投稿作成ページ" style="width: 100%; border-radius: 8px;">
+
 <img src="https://cnb.cool/little-gt/BooAdmin/-/git/raw/main/screenshot/screenshot2_2.png" alt="投稿作成ページ" style="width: 100%; border-radius: 8px;">
 
 ### 投稿管理
