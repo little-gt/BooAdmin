@@ -315,7 +315,9 @@ $(document).ready(function() {
                         return false;   // 防重入：上一个删除请求未完成时忽略重复点击
                     }
                     deleting = true;
-                    modal.el.find('.booadmin-modal-confirm').prop('disabled', true).addClass('opacity-50');
+                    if (modal && modal.el) {
+                        modal.el.find('.booadmin-modal-confirm').prop('disabled', true).addClass('opacity-50');
+                    }
 
                     $.post('<?php $security->index('/action/contents-attachment-edit'); ?>',
                         {'do' : 'delete', 'cid' : cid},
@@ -333,14 +335,18 @@ $(document).ready(function() {
                                     TypechoNotification.error(response.message || '<?php _e('删除失败，请重试'); ?>');
                                 }
                             }
-                            modal.close();
+                            if (modal && modal.close) {
+                                modal.close();
+                            }
                         },
                         'json'
                     ).fail(function() {
                         if (window.TypechoNotification) {
                             TypechoNotification.error('<?php _e('网络错误，删除失败'); ?>');
                         }
-                        modal.close();
+                        if (modal && modal.close) {
+                            modal.close();
+                        }
                     });
                     return false; // 请求完成前保持弹窗打开
                 }

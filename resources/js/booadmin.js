@@ -617,11 +617,12 @@
         return sharedModal;
     }
 
-    /** 确认弹窗：message 强制按纯文本渲染 */
+    /** 确认弹窗：message 强制按纯文本渲染，返回弹窗控制器（含 el/close） */
     function confirmDialog(opts) {
         opts = opts || {};
         sharedCallback = typeof opts.onConfirm === 'function' ? opts.onConfirm : null;
-        return ensureShared().open({
+        var modal = ensureShared();
+        modal.open({
             title: opts.title || i18n.confirmTitle,
             message: opts.message,
             messageAsText: true,
@@ -629,19 +630,22 @@
             cancelText: opts.cancelText || i18n.cancel,
             showCancel: opts.showCancel !== false
         });
+        return modal;
     }
 
-    /** 提示弹窗：message 强制按纯文本渲染 */
+    /** 提示弹窗：message 强制按纯文本渲染，返回弹窗控制器 */
     function alertDialog(opts) {
         opts = opts || {};
         sharedCallback = typeof opts.onConfirm === 'function' ? opts.onConfirm : null;
-        return ensureShared().open({
+        var modal = ensureShared();
+        modal.open({
             title: opts.title || i18n.alertTitle,
             message: opts.message,
             messageAsText: true,
             confirmText: opts.confirmText || i18n.ok,
             showCancel: false
         });
+        return modal;
     }
 
     BooAdmin.ui = {
