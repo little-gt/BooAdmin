@@ -22,13 +22,13 @@
     { "group": "js", "kind": "minify-js", "src": "js/neo-theme.js", "dest": "../admin/js/neo-theme.js" },
     { "group": "js", "kind": "minify-js", "src": "js/nprogress.js", "dest": "../admin/js/nprogress.js" },
     { "group": "js", "kind": "minify-js", "src": "js/hyperdown.js", "dest": "../admin/js/hyperdown.js" },
-    { "group": "js", "kind": "minify-js", "src": "js/jquery-ui.js", "dest": "../admin/js/jquery-ui.js", "license": true },
-    { "group": "js", "kind": "minify-js", "src": "js/jquery.js", "dest": "../admin/js/jquery.js", "license": true },
+    { "group": "js", "kind": "minify-js", "src": "js/jquery-ui.js", "dest": "../admin/js/jquery-ui.js" },
+    { "group": "js", "kind": "minify-js", "src": "js/jquery.js", "dest": "../admin/js/jquery.js" },
     { "group": "js", "kind": "minify-js", "src": "js/pagedown.js", "dest": "../admin/js/pagedown.js" },
-    { "group": "js", "kind": "minify-js", "src": "js/purify.js", "dest": "../admin/js/purify.js", "license": true },
-    { "group": "js", "kind": "minify-js", "src": "js/timepicker.js", "dest": "../admin/js/timepicker.js", "license": true },
+    { "group": "js", "kind": "minify-js", "src": "js/purify.js", "dest": "../admin/js/purify.js" },
+    { "group": "js", "kind": "minify-js", "src": "js/timepicker.js", "dest": "../admin/js/timepicker.js" },
     { "group": "js", "kind": "minify-js", "src": "js/tokeninput.js", "dest": "../admin/js/tokeninput.js" },
-    { "group": "js", "kind": "minify-js", "src": "js/typecho.js", "dest": "../admin/js/typecho.js", "license": true },
+    { "group": "js", "kind": "minify-js", "src": "js/typecho.js", "dest": "../admin/js/typecho.js" },
 
     { "group": "tailwind", "kind": "tailwind", "input": "v3/input-base.css", "config": "v3/tailwind.config.js", "dest": "../admin/css/tailwind-base.css", "expect": "base" },
     { "group": "tailwind", "kind": "tailwind", "input": "v3/input.css", "config": "v3/tailwind.config.js", "dest": "../admin/css/tailwind.css", "expect": "utilities" }

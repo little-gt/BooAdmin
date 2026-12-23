@@ -74,14 +74,14 @@ npm run check -- --group js
 
 ```bash
 node_modules/.bin/terser resources/js/typecho.js -c -m \
-  --comments '/^!/' \
+  --comments false \
   -o admin/js/typecho.js
 ```
 
 约束：
 
-- 源文件里的 `/*! ... */` 许可证注释必须保留；terser 会丢弃文件中部的 `/*!` 块，
-  tester 会把这些块补回产物顶部并逐个校验。
+- 产物不保留任何注释；许可证、版本等信息只在 `resources/` 源文件中维护。
+  terser 默认保留 `/*!` / `@license`，必须显式 `--comments false`。
 - 每个源与产物都通过 `node --check`；新增源文件必须登记到 `resources/build.json`。
 - 不要在 `admin/js/` 里手写任何逻辑；主题自有代码放在 `resources/js/booadmin.js`、
   `resources/js/neo-theme.js` 或各 `*-js.php` 片段中。

@@ -50,7 +50,7 @@ python resources/tester.py check --group css  # Check CSS tasks only
 - Whether the local npm CLI is ready (prompts `npm install` if missing);
 - Curly braces and comments are properly balanced in each CSS file, and each JS file passes `node --check`;
 - Tailwind hierarchy: `input-base.css` must only contain `@tailwind base`, while `input.css` must not contain `@tailwind base`;
-- Minified JS and CSS files must retain the `/*! ... */` license comments from the source files;
+- Generated artifacts contain no comments at all (`/*! ... */` lives only in the `resources/` sources);
 - Tailwind output must not contain `:root` or hard-coded theme colors (Tailwind’s own `--tw-*` and
   `var(--booadmin-*, fallback value)` are valid exceptions).
 
@@ -58,14 +58,15 @@ python resources/tester.py check --group css  # Check CSS tasks only
 
 | kind | Behavior |
 | ---- | ---- |
-| `minify-css` | Use the local `cleancss` to minify **all 7 manually maintained CSS files** to `admin/css/`, preserving `/*!` comments |
-| `minify-js` | Minifies **all 11 JS files** (vendor + theme-specific) using the local Terser command `-c -m --comments ‘/^!/’`, preserving license blocks |
-| `tailwind` | Compile the `v3/` entry point using the local `tailwindcss` Node CLI to generate `tailwind-base.css` and `tailwind.css` |
+| `minify-css` | Use the local `cleancss -O1 specialComments:0` to minify **all 7 manually maintained CSS files** to `admin/css/` |
+| `minify-js` | Minify **all 11 JS files** (vendor + theme-specific) with the local Terser `-c -m --comments false` |
+| `tailwind` | Compile the `v3/` entry point using the local `tailwindcss` Node CLI, then strip comments from both outputs |
 
 The `copy` type is still supported by tester, but no tasks in the current manifest use it: all CSS and JS are minified.
 
-> Terser discards `/*!` comments that are not in the file header (e.g., jQuery.ScrollTo in `typecho.js`),
-> while Tester automatically restores these blocks to the top of the output to prevent license information from being lost.
+> Terser keeps `/*!` / `@license` comments by default, so `--comments false` is required; clean-css
+> keeps special comments by default, so `specialComments:0` is required; Tailwind's `/*! tailwindcss ... */`
+> is removed by a tester post-step.
 
 ## Mandatory Styling Conventions
 

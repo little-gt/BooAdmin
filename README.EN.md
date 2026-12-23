@@ -6,7 +6,7 @@
 
 A modernized Typecho admin theme rebuilt with TailwindCSS. Fully compatible with Typecho 1.3.0, and accelerated via GARFIELDTOM'S NEST CDN for stable and efficient resource delivery.
 
-![BooAdmin](https://img.shields.io/badge/BooAdmin-v1.3.8-blue?style=for-the-badge)
+![BooAdmin](https://img.shields.io/badge/BooAdmin-v1.3.9-blue?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge)
 ![LTS](https://img.shields.io/badge/Status-Stable-blue?style=for-the-badge)
 
@@ -42,6 +42,7 @@ A series of open-source projects by Tencent Cloud Pioneer member Shiyu (https://
 
 ### Write Post
 <img src="https://cnb.cool/little-gt/BooAdmin/-/git/raw/main/screenshot/screenshot2_1.png" alt="Write Post page" style="width: 100%; border-radius: 8px;">
+
 <img src="https://cnb.cool/little-gt/BooAdmin/-/git/raw/main/screenshot/screenshot2_2.png" alt="Write Post page" style="width: 100%; border-radius: 8px;">
 
 ### Manage Posts

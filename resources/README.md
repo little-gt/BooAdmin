@@ -50,7 +50,7 @@ python resources/tester.py check --group css  # 只检查 CSS 任务
 - 本地 npm CLI 是否就绪（缺失时提示 `npm install`）；
 - 每个 CSS 的花括号 / 注释配平，每个 JS 通过 `node --check`；
 - Tailwind 分层：`input-base.css` 只能有 `@tailwind base`，`input.css` 不能有 `@tailwind base`；
-- 压缩后的 JS / CSS 保留源文件里的 `/*! ... */` 许可证注释；
+- 产物不保留任何注释（`/*! ... */` 等只在 `resources/` 源文件中维护）；
 - Tailwind 产物不含 `:root`，也不出现硬编码主题色（Tailwind 自身的 `--tw-*` 与
   `var(--booadmin-*, 回退值)` 属于合法例外）。
 
@@ -58,14 +58,14 @@ python resources/tester.py check --group css  # 只检查 CSS 任务
 
 | kind | 行为 |
 | ---- | ---- |
-| `minify-css` | 用本地 `cleancss` 压缩**全部 7 个手工维护 CSS** 到 `admin/css/`，保留 `/*!` 注释 |
-| `minify-js` | 用本地 terser `-c -m --comments '/^!/'` 压缩**全部 11 个 JS**（vendor + 主题自有），保留许可证块 |
-| `tailwind` | 用本地 `tailwindcss` Node CLI 编译 `v3/` 入口，生成 `tailwind-base.css` 与 `tailwind.css` |
+| `minify-css` | 用本地 `cleancss -O1 specialComments:0` 压缩**全部 7 个手工维护 CSS** 到 `admin/css/` |
+| `minify-js` | 用本地 terser `-c -m --comments false` 压缩**全部 11 个 JS**（vendor + 主题自有） |
+| `tailwind` | 用本地 `tailwindcss` Node CLI 编译 `v3/` 入口，生成 `tailwind-base.css` 与 `tailwind.css`，随后移除其中的注释 |
 
 `copy` 类型仍被 tester 支持，但当前清单里没有任务使用：CSS 与 JS 全部压缩。
 
-> terser 会丢弃非文件头的 `/*!` 注释（例如 `typecho.js` 里的 jQuery.ScrollTo），
-> tester 会自动把这些块补回产物顶部，避免许可证信息丢失。
+> terser 默认会保留 `/*!` / `@license` 注释，必须显式 `--comments false`；clean-css 默认保留
+> 特殊注释，必须 `specialComments:0`；Tailwind 的 `/*! tailwindcss ... */` 由 tester 后处理去掉。
 
 ## 必须遵守的样式约定
 

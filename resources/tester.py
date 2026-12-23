@@ -24,7 +24,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CONFIG_FILE = HERE / "build.json"
 HEX_RE = re.compile(r"#[0-9a-fA-F]{3,8}\b")
-LICENSE_RE = re.compile(r"/\*!.*?\*/", re.S)
 THEME_DEF_RE = re.compile(r"--booadmin-[a-z0-9-]+\s*:\s*(#[0-9a-fA-F]{3,8})\b", re.I)
 DIRECT_COLOR_RE = re.compile(
     r"(?:^|[;{}\s])(?:color|background-color|border-color|fill|stroke)\s*:\s*(#[0-9a-fA-F]{3,8})\b",
@@ -93,13 +92,40 @@ def npm_bin(root: Path, name: str) -> str | None:
     return None
 
 
-def restore_license(src: Path, dest: Path) -> bool:
-    """terser 会丢弃非文件头的 /*! 块（如 typecho.js），补回产物顶部。"""
-    blocks = LICENSE_RE.findall(read_text(src))
-    if not blocks or "/*!" in read_text(dest):
-        return False
-    dest.write_text("\n".join(blocks) + "\n" + read_text(dest), encoding="utf-8")
-    return True
+def strip_css_comments(text: str) -> str:
+    """移除 CSS 注释（含 /*! */），字符串内的内容保持不变。"""
+    out: list[str] = []
+    i = 0
+    in_comment = False
+    quote = ""
+    while i < len(text):
+        ch = text[i]
+        if in_comment:
+            if ch == "*" and i + 1 < len(text) and text[i + 1] == "/":
+                in_comment = False
+                i += 2
+            else:
+                i += 1
+            continue
+        if quote:
+            out.append(ch)
+            if ch == "\\" and i + 1 < len(text):
+                out.append(text[i + 1])
+                i += 2
+                continue
+            if ch == quote:
+                quote = ""
+            i += 1
+            continue
+        if ch == "/" and i + 1 < len(text) and text[i + 1] == "*":
+            in_comment = True
+            i += 2
+            continue
+        if ch in ("'", '"'):
+            quote = ch
+        out.append(ch)
+        i += 1
+    return "".join(out)
 
 
 def load_config() -> dict:
@@ -328,10 +354,9 @@ def check_outputs(tasks: list[dict], report: Report, root: Path, node: str) -> N
             check_js(dest, report, root, node)
         elif task["kind"] == "tailwind":
             check_generated_css(dest, report, root, task.get("expect") == "base")
-        if task["kind"] in ("minify-js", "minify-css"):
-            src = source_of(task)
-            if "/*!" in read_text(src) and "/*!" not in read_text(dest):
-                report.fail(f"{rel(dest, root)}: 丢失 /*! 许可证注释")
+        if task["kind"] in ("minify-css", "minify-js", "tailwind"):
+            if "/*" in read_text(dest):
+                report.fail(f"{rel(dest, root)}: 产物含注释（注释只保留在 resources/ 源文件中）")
 
 
 def check_freshness(tasks: list[dict], report: Report, root: Path) -> None:
@@ -355,20 +380,19 @@ def build(tasks: list[dict], config: dict, report: Report, root: Path) -> None:
             os.utime(dest, None)
             report.ok(f"复制 {rel(src, root)} -> {rel(dest, root)}")
         elif task["kind"] == "minify-css":
-            command = [cssmin, "-o", str(dest), str(src)]
+            command = [cssmin, "-O1", "specialComments:0", "-o", str(dest), str(src)]
             if run(command, root, report, f"压缩 {rel(dest, root)}"):
                 report.ok(f"压缩 {rel(src, root)} -> {rel(dest, root)} ({dest.stat().st_size} B)")
         elif task["kind"] == "minify-js":
             command = [terser, str(src), "-c", "-m",
-                       "--comments", "/^!/", "-o", str(dest)]
+                       "--comments", "false", "-o", str(dest)]
             if run(command, root, report, f"压缩 {rel(dest, root)}"):
-                restored = restore_license(src, dest)
-                report.ok(f"压缩 {rel(src, root)} -> {rel(dest, root)} ({dest.stat().st_size} B)"
-                          + ("，已补回许可证块" if restored else ""))
+                report.ok(f"压缩 {rel(src, root)} -> {rel(dest, root)} ({dest.stat().st_size} B)")
         elif task["kind"] == "tailwind":
             command = [tailwind, "-i", str(src), "-o", str(dest),
                        "--config", str(resolve(task["config"])), "--minify"]
             if run(command, root, report, f"编译 {rel(dest, root)}"):
+                dest.write_text(strip_css_comments(read_text(dest)), encoding="utf-8")
                 report.ok(f"编译 {rel(src, root)} -> {rel(dest, root)} ({dest.stat().st_size} B)")
 
 

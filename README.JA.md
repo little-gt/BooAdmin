@@ -6,7 +6,7 @@
 
 TailwindCSS を用いて再構築された、Typecho 向けのモダンな管理テーマです。Typecho 1.3.0 に完全対応しており、GARFIELDTOM'S NEST CDN によるリソース配信で、安定した高效な読み込み体験を提供します。
 
-![BooAdmin](https://img.shields.io/badge/BooAdmin-v1.3.8-blue?style=for-the-badge)
+![BooAdmin](https://img.shields.io/badge/BooAdmin-v1.3.9-blue?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge)
 ![LTS](https://img.shields.io/badge/Status-Stable-blue?style=for-the-badge)
 
@@ -42,6 +42,7 @@ Tencent Cloud パイオニアメンバー 時宇（https://cnb.cool/u/coolerxde�
 
 ### 投稿作成
 <img src="https://cnb.cool/little-gt/BooAdmin/-/git/raw/main/screenshot/screenshot2_1.png" alt="投稿作成ページ" style="width: 100%; border-radius: 8px;">
+
 <img src="https://cnb.cool/little-gt/BooAdmin/-/git/raw/main/screenshot/screenshot2_2.png" alt="投稿作成ページ" style="width: 100%; border-radius: 8px;">
 
 ### 投稿管理
